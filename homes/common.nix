@@ -37,6 +37,7 @@ in
   imports = [
     ./modules/quirks.nix
     ./modules/bash
+    ./modules/readline.nix
     ./modules/xdg.nix
     ./modules/dot-nvim.nix
     ./modules/tmux
