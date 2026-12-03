@@ -12,17 +12,17 @@ if [ "$T" = alacritty ]; then
 	fi
 	if [ $# -gt 0 ]; then
 		# shellcheck disable=SC2086
-		alacritty $EXTRA_OPTS --class "$NAME" -e "$@"
+		exec alacritty $EXTRA_OPTS --class "$NAME" -e "$@"
 	else
 		# shellcheck disable=SC2086
-		alacritty $EXTRA_OPTS --class "$NAME"
+		exec alacritty $EXTRA_OPTS --class "$NAME"
 	fi
 elif [ "$T" = urxvt ]; then
 	if [ $# -gt 0 ]; then
-		urxvt -name "$NAME" -e "$@"
+		exec urxvt -name "$NAME" -e "$@"
 	else
-		urxvt -name "$NAME"
+		exec urxvt -name "$NAME"
 	fi
 else
-	xterm -name "$NAME" "$@"
+	exec xterm -name "$NAME" "$@"
 fi
