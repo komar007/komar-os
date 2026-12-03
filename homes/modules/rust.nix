@@ -7,6 +7,10 @@
           "rust-src"
           "rust-analyzer"
         ];
+        targets = [
+          "x86_64-unknown-linux-gnu"
+          "x86_64-unknown-linux-musl"
+        ];
       };
     in
     with pkgs;
