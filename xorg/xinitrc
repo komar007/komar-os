@@ -40,6 +40,10 @@ pkill -9 -f panels_wrapper.sh
 	picom &
 )) &
 
+# Consider the X session a barrier between nested shell sessions. The nesting level that led to
+# spawning the X server is irrelevant inside shells spawned inside X in 99% of cases.
+unset SHLVL
+
 xmonad
 
 # clean up xmonad's mess
