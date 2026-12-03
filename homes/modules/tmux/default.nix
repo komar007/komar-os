@@ -4,10 +4,11 @@
   pkgs,
   tmuxModule,
   tmuxAlacrittyModule,
+  tmuxPackage,
   ...
 }:
 {
-  options.dot-tmux = {
+  options.tmux = {
     sessionShells = lib.mkOption {
       type = with lib.types; attrsOf str;
       default = { };
@@ -23,12 +24,22 @@
     tmuxAlacrittyModule
   ];
 
+  config.dot-tmux.program = pkgs.symlinkJoin {
+    name = "tmux";
+    paths = [ tmuxPackage ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/tmux \
+        --unset SHLVL
+    '';
+  };
+
   # TODO: perhaps generate .session_dir.sh in a similar way as .shell.sh
   config.home.file.".session_dir.sh".source = ./session_dir.sh;
 
   config.home.file.".shell.sh".source =
     let
-      shells = config.dot-tmux.sessionShells;
+      shells = config.tmux.sessionShells;
       cases = lib.attrsets.mapAttrsToList (ses: sh: "${ses}) exec ${sh};;") shells;
       shell =
         "case \"$1\" in\n"
@@ -40,14 +51,14 @@
 
   config.home.file.".tmux_common_session_names" =
     let
-      names = config.dot-tmux.commonSessionNames;
+      names = config.tmux.commonSessionNames;
     in
     {
       enable = lib.lists.length names > 0;
       text = lib.strings.concatStringsSep "\n" names + "\n";
     };
 
-  config.dot-tmux = {
+  config.tmux = {
     commonSessionNames = [
       "config"
     ];

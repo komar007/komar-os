@@ -51,6 +51,7 @@ let
         dotNvimModule = inputs.dot-nvim.homeManagerModules.${system}.default;
         tmuxModule = inputs.dot-tmux.homeManagerModules.${system}.default;
         tmuxAlacrittyModule = inputs.dot-tmux.homeManagerModules.${system}.alacrittyKeyBinds;
+        tmuxPackage = inputs.dot-tmux.packages.${system}.tmux;
       };
       modules = [
         ./homes/common.nix

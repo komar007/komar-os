@@ -53,7 +53,7 @@ in
     inputs.hm-mutable-files.homeManagerModules.default
   ];
 
-  dot-tmux.sessionShells =
+  tmux.sessionShells =
     let
       bc = pkgs.lib.getExe pkgs.bc;
     in

@@ -52,7 +52,7 @@ in
     };
   };
 
-  dot-tmux.commonSessionNames = [
+  tmux.commonSessionNames = [
     "cdn"
     "deployment"
     "prisme-backend"

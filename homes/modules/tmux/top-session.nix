@@ -5,20 +5,20 @@
   ...
 }:
 {
-  options.dot-tmux.top = {
+  options.tmux.top = {
     windows = lib.mkOption {
       type = with lib.types; listOf str;
       default = [ ];
     };
   };
 
-  config.dot-tmux.commonSessionNames = [
+  config.tmux.commonSessionNames = [
     "top"
   ];
 
-  config.dot-tmux.sessionShells.top =
+  config.tmux.sessionShells.top =
     let
-      cases = lib.imap1 (i: command: "${toString i}) ${command} ;;") config.dot-tmux.top.windows;
+      cases = lib.imap1 (i: command: "${toString i}) ${command} ;;") config.tmux.top.windows;
     in
     pkgs.lib.getExe (
       pkgs.writeShellApplication {
