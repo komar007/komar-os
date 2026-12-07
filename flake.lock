@@ -67,11 +67,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793097873,
-        "narHash": "sha256-N59rTyu+ZXeh/7dniS4hgvXiU9pbl5aQMCzMarSfY7c=",
+        "lastModified": 1796634850,
+        "narHash": "sha256-jnsem9ZdR7UfjzInj3pUl0qgxH3HS+r3Xm+ejIk01tQ=",
         "owner": "komar007",
         "repo": "dot-nvim",
-        "rev": "90a3677d6bf1c7a31f508b4481211089b663d401",
+        "rev": "baa97b0fa21adcfe21d5288d76b05b82c655e88c",
         "type": "github"
       },
       "original": {
