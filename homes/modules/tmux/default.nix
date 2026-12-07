@@ -24,15 +24,13 @@
     tmuxAlacrittyModule
   ];
 
-  config.dot-tmux.program = pkgs.symlinkJoin {
-    name = "tmux";
-    paths = [ tmuxPackage ];
-    nativeBuildInputs = [ pkgs.makeWrapper ];
-    postBuild = ''
+  config.dot-tmux.program = tmuxPackage.overrideAttrs (old: {
+    nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.makeWrapper ];
+    postInstall = (old.postInstall or "") + ''
       wrapProgram $out/bin/tmux \
         --unset SHLVL
     '';
-  };
+  });
 
   # TODO: perhaps generate .session_dir.sh in a similar way as .shell.sh
   config.home.file.".session_dir.sh".source = ./session_dir.sh;
