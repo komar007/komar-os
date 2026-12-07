@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 {
   config.programs.thunderbird.enable = true;
   config.programs.thunderbird.profiles."default" = {
@@ -16,6 +16,10 @@
     };
 
     userChrome = builtins.readFile ./user-chrome.css;
+
+    extensions = with pkgs.nur.repos.rycee.thunderbird-addons; [
+      urgentmail
+    ];
   };
 
   config.accounts.email.accounts.work = {
