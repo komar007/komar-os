@@ -70,5 +70,9 @@ git_alias_spawn_shell() {
 	prompt=$1
 	shift
 
+	# we are already in a script which has incremented SHLVL and that is irrelevant to the
+	# user, so the spawned shell should not observe it.
+	SHLVL=$((SHLVL - 1))
+
 	PS1_EXTRA="$prompt" "$SHELL"
 }
