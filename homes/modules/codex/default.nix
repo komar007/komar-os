@@ -52,6 +52,10 @@
   programs.codex.context = ''
     # Global working rules
 
+    - When a needed command-line tool is unavailable, use the installed comma program
+      (`, <command>`) before working around its absence or installing it persistently.
+    - Prefer existing project environments and installed tools when their versions matter,
+      especially when diagnosing an installed program.
     - Unless instructed otherwise, always hand off the work in git workspaces by leaving file modifications
       unstaged, file additions tracked but not staged (using git add -N), git-tracked file removals by
       removing files from directory, but not staging removal.
