@@ -87,6 +87,10 @@ in
       projects."${repos}/cdn".trust_level = "trusted";
     };
 
+  services.picom.settings.blur-background-exclude = [
+    "class_g = 'eglshim'"
+  ];
+
   home.packages = with pkgs; [
     uv
     temporal-cli

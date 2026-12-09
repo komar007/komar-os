@@ -87,7 +87,10 @@ in
         method = "dual_kawase";
         strength = 6;
       };
-      blur-background-exclude = ''window_type *= "menu" || role = "Popup"'';
+      blur-background-exclude = [
+        "window_type *= 'menu'"
+        "role = 'Popup'"
+      ];
       shadow = true;
       # FIXME: exclude the windows firefox creates when dragging things
       shadow-exclude = ''_NET_WM_STRUT || window_type *= "menu" || role = "Popup"'';
