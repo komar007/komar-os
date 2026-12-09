@@ -59,6 +59,13 @@
     - Unless instructed otherwise, always hand off the work in git workspaces by leaving file modifications
       unstaged, file additions tracked but not staged (using git add -N), git-tracked file removals by
       removing files from directory, but not staging removal.
+    - Never leave notes or comments in code or documentation that document how you are changing
+      code, documentation or design. These notes must always document the current state of the
+      implementation. Code comments and documentation about prior versions, removed code or
+      discarded approaches are only allowed if they document genuine pitfalls to be avoided in the
+      future or design decisions consulted with and explicitly confirmed by the user. An exception
+      to this rule applies in implementation reports, if requested by the user. Description of
+      introduced changes is expected in implementation reports and prompt responses.
   '';
 
   home.file.".codex/config.toml".mutable = true;
