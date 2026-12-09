@@ -153,6 +153,7 @@ in
     ''
     (builtins.readFile ./user-content/default.css)
     (builtins.readFile ./user-content/gerrit.css)
+    (builtins.readFile ./user-content/gitiles.css)
     (builtins.readFile ./user-content/searchix.css)
     (builtins.readFile ./user-content/hmo.css)
     (builtins.readFile ./user-content/searchnixosorg.css)

@@ -1,0 +1,64 @@
+/* Gitiles overrides some styles but not the others which makes it look extremely ugly with dark
+ * background. Revert most of its styles to make it look reasonable. Also change some text colors */
+
+@-moz-document url-prefix("https://gerrit.adbgroup.pl/plugins/gitiles/") {
+
+  /* ===================== UI ======================== */
+  body {
+    background-color: transparent !important;
+  }
+
+  .Site {
+    color: inherit !important;
+  }
+
+  .Site-header,
+  .Site-footer {
+    background: rgba(255, 255, 255, 0.05) !important;
+  }
+
+  .CloneRepo {
+    background: rgba(255, 255, 255, 0.1) !important;
+  }
+
+  .MetadataMessage {
+    background-color: revert !important;
+    color: revert !important;
+  }
+
+  .doc code {
+    background-color: #333333 !important;
+  }
+
+  .doc th {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+  }
+
+  .u-sha1 {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    color: revert !important;
+  }
+
+  .Breadcrumbs-crumb,
+  .Breadcrumbs-crumb * {
+    color: revert !important;
+  }
+
+  .Header-menuItem {
+    color: revert !important;
+  }
+
+  .RepoList-itemDescription {
+    color: revert !important;
+  }
+
+  .FileList-item:hover,
+  .CommitLog-item--oneline:hover,
+  .RepoList-item:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+  }
+
+  .Blame-region {
+    background: revert !important;
+  }
+}
