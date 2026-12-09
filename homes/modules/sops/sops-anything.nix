@@ -30,8 +30,10 @@ in
     ${idFor file} = {
       target = file;
       source = config.lib.file.mkOutOfStoreSymlink config.sops.templates.${idFor file}.path;
-      # preserve the original file's overwrite policy
-      inherit (config.home.file.${file}) force;
+      # preserve the original file's overwrite policy and mutability (hm-mutable-files)
+      # FIXME: how to handle such extensions as mutable (hm-mutable-files) if sops-anything was to
+      # be extracted and made generic?
+      inherit (config.home.file.${file}) force mutable;
     };
   });
 
