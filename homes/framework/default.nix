@@ -20,17 +20,17 @@
   alacritty.fontSize = 7.0;
 
   sops.secrets."password/codewhale_token" = { };
-  codewhale.config =
+  agents.trustedProjects =
     let
       home = config.home.homeDirectory;
     in
-    {
-      projects."${home}/repos/blog".trust_level = "trusted";
-      projects."${home}/repos/blog.komar.be".trust_level = "trusted";
-      projects."${home}/repos/cargo-lock-fetch".trust_level = "trusted";
-      projects."${home}/repos/hm-mutable-files".trust_level = "trusted";
-      projects."${home}/repos/kex".trust_level = "trusted";
-    };
+    [
+      "${home}/repos/blog"
+      "${home}/repos/blog.komar.be"
+      "${home}/repos/cargo-lock-fetch"
+      "${home}/repos/hm-mutable-files"
+      "${home}/repos/kex"
+    ];
 
   home.packages = with pkgs; [
     exiftool

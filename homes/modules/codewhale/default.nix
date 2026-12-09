@@ -1,12 +1,21 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   tomlFormat = pkgs.formats.toml { };
   toTOML = tomlFormat.generate "config.toml";
   p = config.sops.placeholder;
 in
 {
+  imports = [
+    ../agents
+  ];
+
   options.codewhale = {
-    config = pkgs.lib.mkOption {
+    config = lib.mkOption {
       description = ''
         Configuration written to {file}`~/.codewhale/config.toml`
       '';
@@ -19,6 +28,10 @@ in
     mutable = true;
   };
 
+  config.home.file.".codewhale/AGENTS.md" = lib.mkIf (config.agents.context != [ ]) {
+    text = lib.concatStringsSep "\n" config.agents.context;
+  };
+
   config.codewhale.config = {
     allow_shell = true;
     update.check_for_updates = true;
@@ -27,16 +40,9 @@ in
     route_preferences_version = 1;
     providers.deepseek.api_key = p."password/codewhale_token";
 
-    projects =
-      let
-        home = config.home.homeDirectory;
-      in
-      {
-        "${home}/repos/dot-nvim".trust_level = "trusted";
-        "${home}/repos/komar-os".trust_level = "trusted";
-        "${home}/repos/dot-tmux".trust_level = "trusted";
-        "${home}/temp".trust_level = "trusted";
-      };
+    projects = lib.genAttrs config.agents.trustedProjects (_: {
+      trust_level = "trusted";
+    });
   };
 
   config.sopsAnything.homeFiles = [ ".codewhale/config.toml" ];

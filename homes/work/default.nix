@@ -75,17 +75,17 @@ in
       "adbglobal.atlassian.net"
     ];
 
-  programs.codex.settings =
+  agents.trustedProjects =
     let
       repos = "${config.home.homeDirectory}/repos";
     in
-    {
-      projects."${repos}/unistack".trust_level = "trusted";
-      projects."${repos}/prisme-backend".trust_level = "trusted";
-      projects."${repos}/tools".trust_level = "trusted";
-      projects."${repos}/tss".trust_level = "trusted";
-      projects."${repos}/cdn".trust_level = "trusted";
-    };
+    [
+      "${repos}/unistack"
+      "${repos}/prisme-backend"
+      "${repos}/tools"
+      "${repos}/tss"
+      "${repos}/cdn"
+    ];
 
   services.picom.settings.blur-background-exclude = [
     "class_g = 'eglshim'"
