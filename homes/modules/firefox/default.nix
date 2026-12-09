@@ -144,6 +144,7 @@ in
   ];
 
   config.firefox.userContent = [
+    (builtins.readFile ./user-content/gruvbox.css)
     ''
       @-moz-document url("about:newtab"), url("about:home") {
         body {

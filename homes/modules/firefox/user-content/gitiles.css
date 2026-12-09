@@ -61,4 +61,64 @@
   .Blame-region {
     background: revert !important;
   }
+
+  /* ===================== CODE ====================== */
+  .pln {
+    color: var(--gb-fg) !important;
+  }
+
+  .str {
+    color: var(--gb-green) !important;
+  }
+
+  .typ {
+    color: var(--gb-yellow) !important;
+  }
+
+  .kwd {
+    color: var(--gb-red) !important;
+  }
+
+  .com {
+    color: var(--gb-gray) !important;
+  }
+
+  .lit {
+    color: var(--gb-purple) !important;
+  }
+
+  .pun,
+  .opn,
+  .clo {
+    color: var(--gb-fg) !important;
+  }
+
+  .tag {
+    color: var(--gb-red) !important;
+  }
+
+  .atn {
+    color: var(--gb-aqua) !important;
+  }
+
+  .atv {
+    color: var(--gb-green) !important;
+  }
+
+  .dec {
+    color: var(--gb-orange) !important;
+  }
+
+  .var {
+    color: var(--gb-blue) !important;
+  }
+
+  .fun {
+    color: var(--gb-green) !important;
+  }
+
+  .src {
+    color: var(--gb-fg) !important;
+  }
+
 }
