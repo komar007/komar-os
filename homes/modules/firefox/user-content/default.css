@@ -1,0 +1,246 @@
+/* ==========================================================
+ *          Slap-together LLM Gruvbox Dark theme
+ * ========================================================== */
+
+@-moz-document url-prefix("http://"),
+url-prefix("https://"),
+url-prefix("file://") {
+  @media (forced-colors: none) {
+
+    /* ==================== PALETTE ==================== */
+    :root {
+      --gb-bg-hard: #1d2021;
+      --gb-bg: #282828;
+      --gb-bg-soft: #32302f;
+      --gb-bg1: #3c3836;
+      --gb-bg2: #504945;
+      --gb-bg3: #665c54;
+      --gb-bg4: #7c6f64;
+
+      --gb-fg0: #fbf1c7;
+      --gb-fg: #ebdbb2;
+      --gb-fg2: #d5c4a1;
+      --gb-fg3: #bdae93;
+      --gb-fg4: #a89984;
+
+      --gb-gray: #928374;
+      --gb-red: #fb4934;
+      --gb-green: #b8bb26;
+      --gb-yellow: #fabd2f;
+      --gb-blue: #83a598;
+      --gb-purple: #d3869b;
+      --gb-aqua: #8ec07c;
+      --gb-orange: #fe8019;
+
+      color-scheme: dark;
+      color: var(--gb-fg);
+
+      accent-color: var(--gb-aqua);
+      caret-color: var(--gb-fg0);
+
+      scrollbar-color: var(--gb-bg4) color-mix(in srgb, var(--gb-bg) 50%, transparent);
+    }
+
+    :root,
+    body {
+      background: transparent;
+    }
+
+    /* ===================== LINKS ===================== */
+    :any-link {
+      color: var(--gb-blue);
+    }
+
+    :visited {
+      color: var(--gb-purple);
+    }
+
+    :any-link:hover {
+      color: var(--gb-aqua);
+    }
+
+    :any-link:active {
+      color: var(--gb-orange);
+    }
+
+    /* =================== SELECTION =================== */
+    ::selection {
+      color: var(--gb-fg0);
+      background-color: color-mix(in srgb, var(--gb-bg2) 50%, transparent);
+    }
+
+    /* =================== TYPOGRAPHY ================== */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      color: var(--gb-fg0);
+    }
+
+    small {
+      color: var(--gb-fg4);
+    }
+
+    del,
+    s {
+      color: var(--gb-gray);
+    }
+
+    ins {
+      color: var(--gb-green);
+    }
+
+    mark {
+      color: var(--gb-bg);
+      background-color: color-mix(in srgb, var(--gb-yellow) 50%, transparent);
+    }
+
+    abbr[title] {
+      text-decoration-color: var(--gb-gray);
+    }
+
+    /* ====================== CODE ===================== */
+    code,
+    kbd,
+    samp {
+      color: var(--gb-aqua);
+    }
+
+    pre {
+      color: var(--gb-fg);
+      background-color: color-mix(in srgb, var(--gb-bg-hard) 50%, transparent);
+      border-color: var(--gb-bg2);
+    }
+
+    pre code {
+      color: inherit;
+      background-color: transparent;
+    }
+
+    kbd {
+      color: var(--gb-yellow);
+      background-color: color-mix(in srgb, var(--gb-bg2) 50%, transparent);
+      border-color: var(--gb-bg4);
+    }
+
+    var {
+      color: var(--gb-orange);
+    }
+
+    /* ===================== QUOTES ==================== */
+    blockquote {
+      color: var(--gb-fg2);
+      border-color: var(--gb-bg4);
+    }
+
+    cite {
+      color: var(--gb-fg3);
+    }
+
+    /* ===================== FORMS ===================== */
+    input,
+    textarea,
+    select {
+      color: var(--gb-fg);
+      background-color: color-mix(in srgb, var(--gb-bg-hard) 50%, transparent);
+      border-color: var(--gb-bg4);
+    }
+
+    button,
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"],
+    input::file-selector-button {
+      color: var(--gb-fg);
+      background-color: color-mix(in srgb, var(--gb-bg1) 50%, transparent);
+      border-color: var(--gb-bg4);
+    }
+
+    option,
+    optgroup {
+      color: var(--gb-fg);
+      background-color: color-mix(in srgb, var(--gb-bg1) 50%, transparent);
+    }
+
+    ::placeholder {
+      color: var(--gb-gray);
+      opacity: 1;
+    }
+
+    :disabled {
+      color: var(--gb-gray);
+    }
+
+    input:read-only,
+    textarea:read-only {
+      background-color: color-mix(in srgb, var(--gb-bg1) 50%, transparent);
+    }
+
+    fieldset {
+      border-color: var(--gb-bg3);
+    }
+
+    legend {
+      color: var(--gb-fg2);
+    }
+
+    /* ===================== FOCUS ===================== */
+    :focus-visible {
+      outline-color: var(--gb-aqua);
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--gb-aqua);
+    }
+
+    /* ===================== TABLES ==================== */
+    table,
+    th,
+    td {
+      border-color: var(--gb-bg3);
+    }
+
+    th {
+      color: var(--gb-fg0);
+      background-color: color-mix(in srgb, var(--gb-bg1) 50%, transparent);
+    }
+
+    caption {
+      color: var(--gb-fg3);
+    }
+
+    /* ==================== SEPARATORS ================= */
+    hr {
+      color: var(--gb-bg3);
+      border-color: var(--gb-bg3);
+    }
+
+
+    /* ================= MISCELLANEOUS ================= */
+    dialog {
+      color: var(--gb-fg);
+      background-color: color-mix(in srgb, var(--gb-bg) 50%, transparent);
+      border-color: var(--gb-bg4);
+    }
+
+    dialog::backdrop {
+      background-color: color-mix(in srgb, var(--gb-bg-hard) 50%, transparent);
+    }
+
+    summary::marker {
+      color: var(--gb-orange);
+    }
+
+    figcaption {
+      color: var(--gb-fg3);
+    }
+
+    progress {
+      accent-color: var(--gb-green);
+    }
+  }
+}
