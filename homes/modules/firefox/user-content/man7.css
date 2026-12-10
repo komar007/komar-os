@@ -1,0 +1,34 @@
+@-moz-document domain("man7.org") {
+  div.nav-bar {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+  }
+
+  hr.nav-end {
+    border: none !important;
+  }
+
+  html,
+  body {
+    background-color: revert !important;
+    color: revert !important;
+  }
+
+  b,
+  i,
+  a {
+    color: revert !important;
+  }
+
+  hr {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+  }
+
+  hr.start-footer,
+  hr.end-footer {
+    display: none !important;
+  }
+
+  div.footer {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+  }
+}

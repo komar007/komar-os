@@ -159,5 +159,6 @@ in
     (builtins.readFile ./user-content/hmo.css)
     (builtins.readFile ./user-content/searchnixosorg.css)
     (builtins.readFile ./user-content/teams.css)
+    (builtins.readFile ./user-content/man7.css)
   ];
 }
