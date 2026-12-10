@@ -26,6 +26,7 @@ let
     '';
   };
   mainDiffBinds = [
+    "<Ctrl-r> refresh"
     "R ?git revert %(commit)"
     "P ?git pg %(commit)"
     "F ?git commit --fixup %(commit)"
