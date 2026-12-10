@@ -72,7 +72,8 @@ git_alias_spawn_shell() {
 
 	# we are already in a script which has incremented SHLVL and that is irrelevant to the
 	# user, so the spawned shell should not observe it.
-	SHLVL=$((SHLVL - 1))
+	local shlvl
+	shlvl=$((SHLVL - 1))
 
-	PS1_EXTRA="$prompt" "$SHELL"
+	SHLVL=$shlvl PS1_EXTRA="$prompt" "$SHELL"
 }
