@@ -75,6 +75,9 @@ in
       "adbglobal.atlassian.net"
     ];
 
+  agents.context = [
+    (builtins.readFile ./AGENTS.md)
+  ];
   agents.trustedProjects =
     let
       repos = "${config.home.homeDirectory}/repos";
