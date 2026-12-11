@@ -39,8 +39,9 @@
     networkmanager.enable = true;
     firewall.allowedTCPPorts = [
       80
-      1883
-      18080
+      1883 # mqtt
+      5001 # stbproxy
+      18080 # temporal server
     ];
     extraHosts = lib.strings.concatStrings (
       map (s: "${s}\n") [

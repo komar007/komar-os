@@ -47,6 +47,11 @@ builtins.foldl' lib.recursiveUpdate
       HostName = "10.60.1.233";
       User = "localadmin";
     };
+    programs.ssh.settings."q3" = {
+      HostName = "192.168.134.53";
+      User = "root";
+      IdentityFile = "~/repos/unistack/pil/packages/linux/ADB-NX";
+    };
   }
   [
     (secretMatchBlock "thinkcentre-tunnel" "thinkcentre" (HostName: {
