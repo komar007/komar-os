@@ -2,221 +2,216 @@
  *          Slap-together LLM Gruvbox Dark theme
  * ========================================================== */
 
-@-moz-document url-prefix("http://"),
-url-prefix("https://"),
-url-prefix("file://") {
-  @media (forced-colors: none) {
+@media (forced-colors: none) {
+  :root {
+    color-scheme: dark;
+    color: var(--gb-fg);
 
-    :root {
-      color-scheme: dark;
-      color: var(--gb-fg);
+    accent-color: var(--gb-aqua);
+    caret-color: var(--gb-fg0);
 
-      accent-color: var(--gb-aqua);
-      caret-color: var(--gb-fg0);
+    scrollbar-color: var(--gb-bg4) color-mix(in srgb, var(--gb-bg) 50%, transparent);
+  }
 
-      scrollbar-color: var(--gb-bg4) color-mix(in srgb, var(--gb-bg) 50%, transparent);
-    }
+  :root,
+  body {
+    background: transparent;
+  }
 
-    :root,
-    body {
-      background: transparent;
-    }
+  /* ===================== LINKS ===================== */
+  :any-link {
+    color: var(--gb-blue);
+  }
 
-    /* ===================== LINKS ===================== */
-    :any-link {
-      color: var(--gb-blue);
-    }
+  :visited {
+    color: var(--gb-purple);
+  }
 
-    :visited {
-      color: var(--gb-purple);
-    }
+  :any-link:hover {
+    color: var(--gb-aqua);
+  }
 
-    :any-link:hover {
-      color: var(--gb-aqua);
-    }
+  :any-link:active {
+    color: var(--gb-orange);
+  }
 
-    :any-link:active {
-      color: var(--gb-orange);
-    }
+  /* =================== SELECTION =================== */
+  ::selection {
+    color: var(--gb-fg0);
+    background-color: color-mix(in srgb, var(--gb-bg2) 50%, transparent);
+  }
 
-    /* =================== SELECTION =================== */
-    ::selection {
-      color: var(--gb-fg0);
-      background-color: color-mix(in srgb, var(--gb-bg2) 50%, transparent);
-    }
+  /* =================== TYPOGRAPHY ================== */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--gb-fg0);
+  }
 
-    /* =================== TYPOGRAPHY ================== */
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-      color: var(--gb-fg0);
-    }
+  small {
+    color: var(--gb-fg4);
+  }
 
-    small {
-      color: var(--gb-fg4);
-    }
+  del,
+  s {
+    color: var(--gb-gray);
+  }
 
-    del,
-    s {
-      color: var(--gb-gray);
-    }
+  ins {
+    color: var(--gb-green);
+  }
 
-    ins {
-      color: var(--gb-green);
-    }
+  mark {
+    color: var(--gb-bg);
+    background-color: color-mix(in srgb, var(--gb-yellow) 50%, transparent);
+  }
 
-    mark {
-      color: var(--gb-bg);
-      background-color: color-mix(in srgb, var(--gb-yellow) 50%, transparent);
-    }
+  abbr[title] {
+    text-decoration-color: var(--gb-gray);
+  }
 
-    abbr[title] {
-      text-decoration-color: var(--gb-gray);
-    }
+  /* ====================== CODE ===================== */
+  code,
+  kbd,
+  samp {
+    color: var(--gb-aqua);
+  }
 
-    /* ====================== CODE ===================== */
-    code,
-    kbd,
-    samp {
-      color: var(--gb-aqua);
-    }
+  pre {
+    color: var(--gb-fg);
+    background-color: color-mix(in srgb, var(--gb-bg-hard) 50%, transparent);
+    border-color: var(--gb-bg2);
+  }
 
-    pre {
-      color: var(--gb-fg);
-      background-color: color-mix(in srgb, var(--gb-bg-hard) 50%, transparent);
-      border-color: var(--gb-bg2);
-    }
+  pre code {
+    color: inherit;
+    background-color: transparent;
+  }
 
-    pre code {
-      color: inherit;
-      background-color: transparent;
-    }
+  kbd {
+    color: var(--gb-yellow);
+    background-color: color-mix(in srgb, var(--gb-bg2) 50%, transparent);
+    border-color: var(--gb-bg4);
+  }
 
-    kbd {
-      color: var(--gb-yellow);
-      background-color: color-mix(in srgb, var(--gb-bg2) 50%, transparent);
-      border-color: var(--gb-bg4);
-    }
+  var {
+    color: var(--gb-orange);
+  }
 
-    var {
-      color: var(--gb-orange);
-    }
+  /* ===================== QUOTES ==================== */
+  blockquote {
+    color: var(--gb-fg2);
+    border-color: var(--gb-bg4);
+  }
 
-    /* ===================== QUOTES ==================== */
-    blockquote {
-      color: var(--gb-fg2);
-      border-color: var(--gb-bg4);
-    }
+  cite {
+    color: var(--gb-fg3);
+  }
 
-    cite {
-      color: var(--gb-fg3);
-    }
+  /* ===================== FORMS ===================== */
+  input,
+  textarea,
+  select {
+    color: var(--gb-fg);
+    background-color: color-mix(in srgb, var(--gb-bg-hard) 50%, transparent);
+    border-color: var(--gb-bg4);
+  }
 
-    /* ===================== FORMS ===================== */
-    input,
-    textarea,
-    select {
-      color: var(--gb-fg);
-      background-color: color-mix(in srgb, var(--gb-bg-hard) 50%, transparent);
-      border-color: var(--gb-bg4);
-    }
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  input::file-selector-button {
+    color: var(--gb-fg);
+    background-color: color-mix(in srgb, var(--gb-bg1) 50%, transparent);
+    border-color: var(--gb-bg4);
+  }
 
-    button,
-    input[type="button"],
-    input[type="submit"],
-    input[type="reset"],
-    input::file-selector-button {
-      color: var(--gb-fg);
-      background-color: color-mix(in srgb, var(--gb-bg1) 50%, transparent);
-      border-color: var(--gb-bg4);
-    }
+  option,
+  optgroup {
+    color: var(--gb-fg);
+    background-color: color-mix(in srgb, var(--gb-bg1) 50%, transparent);
+  }
 
-    option,
-    optgroup {
-      color: var(--gb-fg);
-      background-color: color-mix(in srgb, var(--gb-bg1) 50%, transparent);
-    }
+  ::placeholder {
+    color: var(--gb-gray);
+    opacity: 1;
+  }
 
-    ::placeholder {
-      color: var(--gb-gray);
-      opacity: 1;
-    }
+  :disabled {
+    color: var(--gb-gray);
+  }
 
-    :disabled {
-      color: var(--gb-gray);
-    }
+  input:read-only,
+  textarea:read-only {
+    background-color: color-mix(in srgb, var(--gb-bg1) 50%, transparent);
+  }
 
-    input:read-only,
-    textarea:read-only {
-      background-color: color-mix(in srgb, var(--gb-bg1) 50%, transparent);
-    }
+  fieldset {
+    border-color: var(--gb-bg3);
+  }
 
-    fieldset {
-      border-color: var(--gb-bg3);
-    }
+  legend {
+    color: var(--gb-fg2);
+  }
 
-    legend {
-      color: var(--gb-fg2);
-    }
+  /* ===================== FOCUS ===================== */
+  :focus-visible {
+    outline-color: var(--gb-aqua);
+  }
 
-    /* ===================== FOCUS ===================== */
-    :focus-visible {
-      outline-color: var(--gb-aqua);
-    }
+  input:focus,
+  textarea:focus,
+  select:focus {
+    border-color: var(--gb-aqua);
+  }
 
-    input:focus,
-    textarea:focus,
-    select:focus {
-      border-color: var(--gb-aqua);
-    }
+  /* ===================== TABLES ==================== */
+  table,
+  th,
+  td {
+    border-color: var(--gb-bg3);
+  }
 
-    /* ===================== TABLES ==================== */
-    table,
-    th,
-    td {
-      border-color: var(--gb-bg3);
-    }
+  th {
+    color: var(--gb-fg0);
+    background-color: color-mix(in srgb, var(--gb-bg1) 50%, transparent);
+  }
 
-    th {
-      color: var(--gb-fg0);
-      background-color: color-mix(in srgb, var(--gb-bg1) 50%, transparent);
-    }
+  caption {
+    color: var(--gb-fg3);
+  }
 
-    caption {
-      color: var(--gb-fg3);
-    }
-
-    /* ==================== SEPARATORS ================= */
-    hr {
-      color: var(--gb-bg3);
-      border-color: var(--gb-bg3);
-    }
+  /* ==================== SEPARATORS ================= */
+  hr {
+    color: var(--gb-bg3);
+    border-color: var(--gb-bg3);
+  }
 
 
-    /* ================= MISCELLANEOUS ================= */
-    dialog {
-      color: var(--gb-fg);
-      background-color: color-mix(in srgb, var(--gb-bg) 50%, transparent);
-      border-color: var(--gb-bg4);
-    }
+  /* ================= MISCELLANEOUS ================= */
+  dialog {
+    color: var(--gb-fg);
+    background-color: color-mix(in srgb, var(--gb-bg) 50%, transparent);
+    border-color: var(--gb-bg4);
+  }
 
-    dialog::backdrop {
-      background-color: color-mix(in srgb, var(--gb-bg-hard) 50%, transparent);
-    }
+  dialog::backdrop {
+    background-color: color-mix(in srgb, var(--gb-bg-hard) 50%, transparent);
+  }
 
-    summary::marker {
-      color: var(--gb-orange);
-    }
+  summary::marker {
+    color: var(--gb-orange);
+  }
 
-    figcaption {
-      color: var(--gb-fg3);
-    }
+  figcaption {
+    color: var(--gb-fg3);
+  }
 
-    progress {
-      accent-color: var(--gb-green);
-    }
+  progress {
+    accent-color: var(--gb-green);
   }
 }

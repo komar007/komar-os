@@ -43,6 +43,27 @@ in
       type = lib.types.listOf lib.types.str;
       default = [ ];
     };
+    darkDefaultExceptions = lib.mkOption {
+      description = "A list of sites where the dark gruvbox defaults do not apply";
+      type =
+        with lib.types;
+        listOf (submodule {
+          options = lib.genAttrs [ "url" "url-prefix" "domain" "media-document" "regexp" ] (
+            k:
+            lib.mkOption {
+              type = nullOr str;
+              default = null;
+              description = "the argument of ${k}";
+            }
+          );
+        });
+      apply = map (v: lib.filterAttrs (_: val: val != null) v);
+      default = [ ];
+      example = [
+        { domain = "google.com"; }
+        { url-prefix = "https://google.com"; }
+      ];
+    };
   };
 
   imports = [
@@ -114,7 +135,50 @@ in
 
     userChrome = builtins.readFile ./user-chrome.css;
 
-    userContent = lib.strings.concatStringsSep "\n" config.firefox.userContent;
+    userContent =
+      let
+        defaultStyleWithExceptions = defaults: exceptions: ''
+          ${builtins.readFile defaults}
+          @-moz-document ${lib.concatStringsSep ", " exceptions} {
+            ${builtins.readFile (reverted defaults)}
+          }
+        '';
+        reverted =
+          input:
+          pkgs.runCommand "default-exceptions.css"
+            {
+              nativeBuildInputs = [ pkgs.ast-grep ];
+            }
+            ''
+              ast-grep run -l css --update-all --stdin \
+                  -p '$PROP: $$$VALUE;' \
+                  -r '$PROP: revert;' \
+                  < ${input} \
+                  > $out
+            '';
+        escapeCss = lib.strings.escape [
+          "\\"
+          "\""
+        ];
+      in
+      lib.strings.concatStringsSep "\n" (
+        [
+          (builtins.readFile ./user-content/gruvbox.css)
+          ''
+            @-moz-document url("about:newtab"), url("about:home") {
+              body {
+                  background: rgba(0, 0, 0, 0) !important;
+              }
+            }
+          ''
+          (defaultStyleWithExceptions ./user-content/default.css (
+            lib.concatMap (lib.mapAttrsToList (
+              fun: val: ''${fun}("${escapeCss val}")''
+            )) config.firefox.darkDefaultExceptions
+          ))
+        ]
+        ++ config.firefox.userContent
+      );
 
     search.force = true;
     containersForce = true;
@@ -143,16 +207,13 @@ in
     "allegro.pl"
   ];
 
+  config.firefox.darkDefaultExceptions = [
+    { url-prefix = "https://www.google.com/search"; }
+    { url-prefix = "https://www.google.com/maps"; }
+    { domain = "aqi.eco"; }
+  ];
+
   config.firefox.userContent = [
-    (builtins.readFile ./user-content/gruvbox.css)
-    ''
-      @-moz-document url("about:newtab"), url("about:home") {
-        body {
-            background: rgba(0, 0, 0, 0) !important;
-        }
-      }
-    ''
-    (builtins.readFile ./user-content/default.css)
     (builtins.readFile ./user-content/gerrit.css)
     (builtins.readFile ./user-content/gitiles.css)
     (builtins.readFile ./user-content/searchix.css)
