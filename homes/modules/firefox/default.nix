@@ -48,7 +48,7 @@ in
       type =
         with lib.types;
         listOf (submodule {
-          options = lib.genAttrs [ "url" "url-prefix" "domain" "media-document" "regexp" ] (
+          options = lib.genAttrs [ "url" "url-prefix" "domain" "regexp" ] (
             k:
             lib.mkOption {
               type = nullOr str;
