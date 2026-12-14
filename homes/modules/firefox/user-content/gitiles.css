@@ -58,11 +58,20 @@
     background: rgba(255, 255, 255, 0.1) !important;
   }
 
+  .FileContents-lineContents:target {
+    background: color-mix(in srgb, var(--gb-yellow) 50%, transparent) !important;
+  }
+
   .Blame-region {
     background: revert !important;
   }
 
   /* ===================== CODE ====================== */
+  pre.code {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: none !important;
+  }
+
   .pln {
     color: var(--gb-fg) !important;
   }
