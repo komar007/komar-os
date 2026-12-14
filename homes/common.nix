@@ -27,6 +27,7 @@ in
     nixgl.overlay
     rust-overlay.overlays.default
     fshf.overlays.default
+    kex.overlays.default
   ];
 
   home = {
@@ -82,5 +83,6 @@ in
     htop
 
     timg
+    kex
   ];
 }

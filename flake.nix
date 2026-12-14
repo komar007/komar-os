@@ -63,6 +63,10 @@
       inputs.utils.follows = "flake-utils";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    kex = {
+      url = "github:komar007/kex";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     hm-netrc = {
       url = "github:komar007/hm-netrc";
       inputs.nixpkgs.follows = "nixpkgs";
