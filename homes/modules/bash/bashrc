@@ -235,7 +235,7 @@ function _search_global_history() {
 			" \
 			--color=hl:yellow:bold \
 			--color=hl+:yellow:bold \
-			--expect enter,ctrl-f |
+			--expect enter,ctrl-i |
 		head -n 2 |
 		xargs)
 	[ -z "$bind_id" ] && return
@@ -245,7 +245,7 @@ function _search_global_history() {
 		# jq -r -> command string raw and unquoted
 		line=$(jq -r "select(.id == \"$id\") | .cmd" "$_GLOBAL_HISTORY_FILE")
 		;;
-	ctrl-f)
+	ctrl-i)
 		# no -r in jq -> directory string already nicely escaped and quoted
 		directory=$(jq "select(.id == \"$id\") | .cwd" "$_GLOBAL_HISTORY_FILE")
 		line="cd $directory"
