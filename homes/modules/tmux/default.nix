@@ -35,7 +35,10 @@
   config.dot-tmux.open-url = lib.getExe (
     pkgs.writeShellApplication {
       name = "open-url";
-      runtimeInputs = with pkgs; [ pkgs.kex xdg-utils ];
+      runtimeInputs = with pkgs; [
+        pkgs.kex
+        xdg-utils
+      ];
       text = ''
         kex open "$@" || xdg-open "$@"
       '';
