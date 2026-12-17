@@ -94,11 +94,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796293378,
-        "narHash": "sha256-bC4iUBSFASFCfF2NeWVhOmU5OGKDK5VYSjCAq79OZHk=",
+        "lastModified": 1797507287,
+        "narHash": "sha256-NNyLnfGa+fxrmm/ddyMF2+0DR3Aw30l6t8tleHeEWDo=",
         "owner": "komar007",
         "repo": "dot-tmux",
-        "rev": "3ade011efef7454280e41a7fe1cf1e82eb69c41f",
+        "rev": "bcd41156132aa902effafb36e70b14b36c615a55",
         "type": "github"
       },
       "original": {

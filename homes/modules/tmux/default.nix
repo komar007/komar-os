@@ -32,6 +32,16 @@
     '';
   });
 
+  config.dot-tmux.open-url = lib.getExe (
+    pkgs.writeShellApplication {
+      name = "open-url";
+      runtimeInputs = with pkgs; [ pkgs.kex xdg-utils ];
+      text = ''
+        kex open "$@" || xdg-open "$@"
+      '';
+    }
+  );
+
   # TODO: perhaps generate .session_dir.sh in a similar way as .shell.sh
   config.home.file.".session_dir.sh".source = ./session_dir.sh;
 
