@@ -32,7 +32,7 @@ in
     promptHeight = 12;
     tabsHeight = 12;
     hiRes = false;
-    mainWsGroup = [
+    wsGroups.main = [
       "mail"
       "c2"
       "c3"

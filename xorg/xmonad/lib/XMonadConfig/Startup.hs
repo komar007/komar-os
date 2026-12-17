@@ -3,7 +3,9 @@ module XMonadConfig.Startup
   )
 where
 
+import Control.Monad (when)
 import Data.Foldable (for_)
+import Data.Map qualified as M
 import XMonad (Default (def), WorkspaceId, X, windows, (<+>))
 import XMonad.Actions.DynamicWorkspaceGroups
   ( WSGroupId,
@@ -17,7 +19,7 @@ import XMonad.Actions.PhysicalScreens
   )
 import XMonad.StackSet qualified as W
 import XMonad.Util.SessionStart (doOnce, setSessionStarted)
-import XMonadConfig.Env (Cfg (cfgMainWsGroup), Env (cfg))
+import XMonadConfig.Env (Cfg (cfgWsGroups), Env (cfg))
 import XMonadConfig.Utils (setXProperty, toggleStrutsOn)
 
 myStartupHook :: Env -> X ()
@@ -25,11 +27,13 @@ myStartupHook env =
   doOnce
     ( toggleStrutsOn ["c1", "c2", "c3"]
         <+> setWs "web1"
-        <+> addPhysicalWSGroup def "w" (cfgMainWsGroup . cfg $ env)
-        <+> viewWSGroup "w"
+        <+> mapM_ (uncurry (addPhysicalWSGroup def)) (M.toList wsGroups)
+        <+> when (M.member "main" wsGroups) (viewWSGroup "main")
     )
     <+> setSessionStarted
     <+> setXProperty "__XMONAD_STARTUP_DONE__" "1"
+  where
+    wsGroups = cfgWsGroups . cfg $ env
 
 addPhysicalWSGroup :: ScreenComparator -> WSGroupId -> [WorkspaceId] -> X ()
 addPhysicalWSGroup cmp name wids = do

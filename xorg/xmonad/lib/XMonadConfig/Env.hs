@@ -9,6 +9,7 @@ where
 
 import Data.Aeson (FromJSON (parseJSON), decodeFileStrict, defaultOptions, fieldLabelModifier, genericParseJSON)
 import Data.Char (toLower)
+import Data.Map qualified as M
 import GHC.Generics (Generic)
 import System.Directory (getHomeDirectory)
 import System.Exit (exitFailure)
@@ -20,7 +21,7 @@ data Cfg = Cfg
     cfgPromptHeight :: Int,
     cfgTabsHeight :: Int,
     cfgHiRes :: Bool,
-    cfgMainWsGroup :: [String]
+    cfgWsGroups :: M.Map String [String]
   }
   deriving (Show, Generic)
 

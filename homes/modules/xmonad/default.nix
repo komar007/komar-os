@@ -40,9 +40,11 @@ in
       type = lib.types.bool;
       default = true;
     };
-    mainWsGroup = lib.mkOption {
-      type = with lib.types; listOf str;
-      default = [ "c1" ];
+    wsGroups = lib.mkOption {
+      type = with lib.types; attrsOf (listOf str);
+      default = {
+        main = [ "c1" ];
+      };
     };
   };
 
@@ -76,7 +78,7 @@ in
         promptHeight
         tabsHeight
         hiRes
-        mainWsGroup
+        wsGroups
         ;
     }
   );
