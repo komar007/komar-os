@@ -294,11 +294,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1768682722,
-        "narHash": "sha256-mDhuBaaVssOJdeBDHDuEfxN3855GiQGQsM3p23wtRes=",
+        "lastModified": 1797537620,
+        "narHash": "sha256-wt1Z60I6/JrDZLyjjfVRGmILKL9IySWSJwFjAnVvNhg=",
         "owner": "komar007",
         "repo": "fshf",
-        "rev": "1e221180f39097871a020fe68ff7fd74334a848e",
+        "rev": "93d8c78fc5ae914f02b8b5f2e9c5e42e42d65117",
         "type": "github"
       },
       "original": {

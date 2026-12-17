@@ -11,6 +11,16 @@ let
     src = ./wait_for_x_prop;
     cargoHash = "sha256-9hKbcTKM1Gn+UPYoryQ7jbq7Ij8nf/nXonw03B3/oY4=";
   };
+
+  fshfWithKex = pkgs.writeShellApplication {
+    name = "fshf";
+    runtimeEnv = {
+      FSHF_SSH = lib.getExe pkgs.kex;
+    };
+    text = ''
+      exec ${lib.getExe pkgs.fshf} "$@"
+    '';
+  };
 in
 {
   options.xmonad.config = {
@@ -44,7 +54,7 @@ in
     xwallpaper
     xsecurelock
     xautolock
-    fshf
+    fshfWithKex
     # TODO: temporarily in global scope, to be interpolated into xinitrc
     wait_for_x_prop
   ];
