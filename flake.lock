@@ -338,11 +338,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794519145,
-        "narHash": "sha256-2W3RGJn4P9tkqKwx7JaObKSsOcpnQixgueNHhowllAU=",
+        "lastModified": 1797878586,
+        "narHash": "sha256-kAt9YDHijvenJYhZZ9Uselxdg3RSW6ZqSALpShh4oYw=",
         "owner": "komar007",
         "repo": "hm-mutable-files",
-        "rev": "0e55d95e8c9cf51f5f750d4b7f6db3133b521300",
+        "rev": "1d7697129e5f46a05919c455b6d0a16196e92675",
         "type": "github"
       },
       "original": {
