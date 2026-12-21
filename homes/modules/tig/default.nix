@@ -36,6 +36,9 @@ let
     "g move-first-line"
     "G move-last-line"
   ];
+  stageDiffBinds = [
+    "Y @${pkgs.lib.getExe yank} %(file)"
+  ];
 in
 {
   imports = [
@@ -70,7 +73,8 @@ in
 
   programs.git.settings."tig \"bind\"" = {
     main = mainDiffBinds;
-    diff = mainDiffBinds;
+    diff = mainDiffBinds ++ stageDiffBinds;
+    stage = stageDiffBinds;
     generic = [
       "<Ctrl-f> move-page-down"
       "<Ctrl-b> move-page-up"
