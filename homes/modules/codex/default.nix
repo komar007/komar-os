@@ -21,6 +21,7 @@
 
     tui = {
       vim_mode_default = true;
+      keymap.composer.queue = [ ];
       screen_reader_detection_done = true;
       mouse_scroll_speed = 5;
       status_line = [
