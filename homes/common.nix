@@ -27,7 +27,6 @@ in
     nixgl.overlay
     rust-overlay.overlays.default
     fshf.overlays.default
-    kex.overlays.default
   ];
 
   home = {
@@ -51,6 +50,7 @@ in
     ./modules/lsd.nix
     ./modules/rust.nix
     ./modules/comma.nix
+    ./modules/kex.nix
     ./modules/docker.nix
     inputs.hm-mutable-files.homeManagerModules.default
   ];
@@ -83,6 +83,5 @@ in
     htop
 
     timg
-    kex
   ];
 }

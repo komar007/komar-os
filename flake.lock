@@ -413,11 +413,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797289025,
-        "narHash": "sha256-18amvdXCkp/o/fEmQpJMej3YV6yL0qZulD5qNLX3fHk=",
+        "lastModified": 1798057380,
+        "narHash": "sha256-pfAXKIge3Kjj2MXd6b46iaMezyeu6jHtzYMuVVT3BZQ=",
         "owner": "komar007",
         "repo": "kex",
-        "rev": "bd520fe4cb36c6128636e439e504a0ecf0e3e54b",
+        "rev": "4b218792e42037ea9cc28b9b4f71c34e5e41d75f",
         "type": "github"
       },
       "original": {
